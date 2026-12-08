@@ -75,6 +75,8 @@
             case "tema": return Pages.theme(id(a));
             case "dilbilgisi": return Pages.grammar(id(a));
             case "kelime": return Pages.word(id(a));
+            case "kokler": return Pages.roots();
+            case "kok": return Pages.root(id(a));
             case "cumleler": return Pages.sentences();
             case "paragraflar": return Pages.paragraphs();
             case "paragraf": return Pages.paragraph(id(a));

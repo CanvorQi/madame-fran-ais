@@ -240,6 +240,14 @@
         grammar: () => SEED.grammar,
         gram: (id) => SEED.grammar.find((g) => g.id === id),
         wordsInGram: (gram) => merged.words.filter((w) => (w.gram || []).includes(gram)),
+        roots: () => SEED.roots,
+        root: (id) => SEED.roots.find((r) => r.id === id),
+        /* Family rows whose word still exists: { w, parts, note }. */
+        rootRows: (id) => {
+            const r = SEED.roots.find((x) => x.id === id);
+            return r ? r.words.map(([wid, parts, note]) => ({ w: byId.words[wid], parts, note: note || "" })).filter((x) => x.w) : [];
+        },
+        rootsOf: (wordId) => SEED.roots.filter((r) => r.words.some((x) => x[0] === wordId)),
         sentences: () => merged.sentences,
         sentence: (id) => byId.sentences[id],
         paragraphs: () => merged.paragraphs,

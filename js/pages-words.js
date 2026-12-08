@@ -60,7 +60,8 @@
     Pages.wordTabs = (active) => `<div class="tabs">
         <a class="tab${active === "w" ? " active" : ""}" href="#/kelimeler">Kelimeler</a>
         <a class="tab${active === "s" ? " active" : ""}" href="#/cumleler">Cümleler</a>
-        <a class="tab${active === "p" ? " active" : ""}" href="#/paragraflar">Paragraflar</a></div>`;
+        <a class="tab${active === "p" ? " active" : ""}" href="#/paragraflar">Paragraflar</a>
+        <a class="tab${active === "r" ? " active" : ""}" href="#/kokler">Kökler</a></div>`;
 
     Pages.pools = function () {
         return {
@@ -232,6 +233,81 @@
         });
     };
 
+    /* ---------- Word families (Kökler) ---------- */
+    const rootWords = (id) => DB.rootRows(id).map((x) => x.w);
+    const rootPlate = (r) => plateOf({ title: r.root, name: r.tr }, rootWords(r.id), `#/kok/${encodeURIComponent(r.id)}`);
+    /* "com + *prendre*" -> pieces, the starred one highlighted. */
+    const morph = (parts) => esc(parts).split("*").map((p, i) => (i % 2 ? `<mark class="root-part">${p}</mark>` : p)).join("");
+
+    function rootRow(x) {
+        const w = x.w;
+        return `<div class="word-row">
+            <a class="word-link" href="#/kelime/${encodeURIComponent(w.id)}"><b lang="fr">${esc(w.fr)}</b><span>${esc(w.tr)}</span>
+                <small class="morph"><span lang="fr">${morph(x.parts)}</span>${x.note ? ` · ${esc(x.note)}` : ""}</small></a>
+            ${DB.isKnown(w.id) ? `<span class="tick" title="Öğrenildi">${icon("check")}</span>` : ""}
+            <span class="badge">${esc(w.level)}</span>
+            ${speakBtn(w.fr, `${w.fr} kelimesini dinle`)}
+        </div>`;
+    }
+
+    Pages.roots = function () {
+        const shown = DB.roots().filter((r) => rootWords(r.id).length);
+        const grid = (list) => `<div class="plate-grid">${list.map(rootPlate).join("")}</div>`;
+        return {
+            nav: "words", title: "Kökler",
+            html: `<div class="page-head"><h1>Kökler ve ekler</h1><p>Aynı kökten gelen kelimeleri birlikte öğren: kökü tanıyınca yeni bir kelimenin anlamını tahmin edebilirsin. Ekler de kelimenin türünü ve anlamını nasıl değiştirdiğini gösterir.</p></div>
+            ${Pages.wordTabs("r")}
+            <div class="toolbar">
+                <div class="search">${icon("search")}<input id="q" type="search" placeholder="Kök ya da kelime ara" aria-label="Kök ara"></div>
+            </div>
+            <div id="grid">
+                <h2 class="section-title">Kökler</h2>${grid(shown.filter((r) => !r.cat))}
+                <h2 class="section-title">Ekler</h2>${grid(shown.filter((r) => r.cat === "affix"))}
+            </div>`,
+            after() {
+                const el = document.getElementById("grid");
+                const all = el.innerHTML;
+                document.getElementById("q").addEventListener("input", (e) => {
+                    const n = U.norm(e.target.value);
+                    if (!n) { el.innerHTML = all; return; }
+                    const hit = shown.filter((r) => U.norm(`${r.root} ${r.tr}`).includes(n)
+                        || DB.rootRows(r.id).some((x) => U.norm(x.w.fr).includes(n) || U.norm(x.w.tr).includes(n)));
+                    el.innerHTML = hit.length ? grid(hit) : `<div class="card empty">Bulunamadı.</div>`;
+                });
+            },
+        };
+    };
+
+    Pages.root = function (id) {
+        const r = DB.root(id);
+        if (!r) return null;
+        const rows = DB.rootRows(id);
+        const examples = rows.filter((x) => x.w.ex[0]).slice(0, 8);
+        const list = DB.roots().filter((x) => x.cat === r.cat && rootWords(x.id).length);
+        return {
+            nav: "words", title: r.root,
+            html: `<div class="page-head">
+                <div class="crumbs"><a href="#/kelimeler">Kelimeler</a> › <a href="#/kokler">Kökler</a> › <span lang="fr">${esc(r.root)}</span></div>
+                <h1 lang="fr">${esc(r.root)}</h1>
+                <div class="tr">${esc(r.tr)}</div>
+                ${r.info ? `<p>${esc(r.info)}</p>` : ""}
+                <div class="row-actions">
+                    <button class="btn navy" type="button" id="rootExam" ${rows.length < 2 ? "disabled" : ""}>${icon("exam")} Bu aileden sınav</button>
+                </div>
+            </div>
+            <h2 class="section-title">${r.cat === "affix" ? "Bu eki taşıyan kelimeler" : "Bu kökten gelen kelimeler"}</h2>
+            <div>${rows.map(rootRow).join("")}</div>
+            ${examples.length ? `<h2 class="section-title">Örnek cümleler</h2>${examples.map((x) => Pages.textCard({ fr: x.w.ex[0].fr, tr: x.w.ex[0].tr }, { hl: x.w.id })).join("")}` : ""}
+            ${pager(siblingsOf(list.map((x) => ({ id: x.id, name: x.root })), id, (x) => `#/kok/${encodeURIComponent(x)}`))}`,
+            after() {
+                document.getElementById("rootExam").addEventListener("click", () => Pages.startExam({
+                    title: `${r.root} sınavı`, words: rows.map((x) => x.w.id), levels: [], count: Math.min(10, rows.length * 2),
+                    instant: true, minutes: 0, types: ["mean", "rmean", "gap", "write"],
+                }));
+            },
+        };
+    };
+
     const exampleCard = (ex, id) => Pages.textCard({ fr: ex.fr, tr: ex.tr }, { hl: id });
 
     Pages.word = function (id) {
@@ -256,6 +332,7 @@
                     <span class="badge red">${esc(w.level)}</span><span class="badge">${esc(DB.KINDS[w.kind] || "Diğer")}</span>
                     ${theme ? `<a class="badge" href="#/tema/${encodeURIComponent(theme.id)}">${esc(theme.name)}</a>` : ""}
                     ${(w.gram || []).map(DB.gram).filter(Boolean).map((g) => `<a class="badge" href="#/dilbilgisi/${encodeURIComponent(g.id)}">${esc(g.name)}</a>`).join("")}
+                    ${DB.rootsOf(id).map((r) => `<a class="badge" href="#/kok/${encodeURIComponent(r.id)}">${r.cat === "affix" ? "Ek" : "Kök"}: <span lang="fr">${esc(r.root)}</span></a>`).join("")}
                     ${speakBtn(w.fr, "Dinle")}
                     <button class="btn sm ${DB.isKnown(id) ? "navy" : "ghost"}" type="button" id="known">${icon("check")} ${DB.isKnown(id) ? "Öğrendim" : "Öğrendim olarak işaretle"}</button>
                 </div>

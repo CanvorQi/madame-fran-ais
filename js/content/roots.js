@@ -1,0 +1,297 @@
+/*
+ * Word families: a root (or an affix) and the existing seed words built on it. Seed-only.
+ * Family: { id, cat?: "affix", root, tr, info, words: [[wordId, parts, note?]] }
+ * `parts` splits the word into pieces joined by " + "; the root piece is wrapped in *stars*.
+ * A word may belong to several families; ids missing from the data are skipped when shown.
+ */
+SEED.roots = [
+    { id: "prendre", root: "prendre / pris", tr: "almak, tutmak", info: "Latince prehendere (kavramak). Önüne gelen ön ekle anlamı değişir; geçmiş ortaç biçimi pris- olarak isimlere de girer.", words: [
+        ["verbs:prendre", "*prendre*", "temel fiil: almak"],
+        ["verbs:comprendre", "com + *prendre*", "bir bütün olarak kavramak → anlamak"],
+        ["verbs:apprendre", "ap + *prendre*", "bilgiyi kendine almak → öğrenmek"],
+        ["nouns:lentreprise", "entre + *pris* + e", "üstlenilen iş → şirket"],
+        ["nouns:la-surprise", "sur + *pris* + e", "insanı ansızın yakalayan şey → sürpriz"],
+        ["adjectives:surpris", "sur + *pris*", "ansızın yakalanmış → şaşırmış"],
+    ] },
+    { id: "venir", root: "venir / venu", tr: "gelmek", info: "Latince venire. Ön eklerle yön ve sonuç bildiren pek çok fiil ve isim türer.", words: [
+        ["verbs:venir", "*venir*", "temel fiil: gelmek"],
+        ["verbs:revenir", "re + *venir*", "yeniden / geri gelmek"],
+        ["verbs:devenir", "de + *venir*", "bir hâlden gelip başka bir şey olmak"],
+        ["pronominal:se-souvenir", "se + sou(s) + *venir*", "aklın altından yukarı gelmek → hatırlamak"],
+        ["nouns:lavenir", "à + *venir*", "gelecek olan → gelecek"],
+        ["nouns:lavenue", "a + *venue*", "bir yere varan yol → cadde"],
+        ["expressions:bienvenue", "bien + *venue*", "iyi geliş → hoş geldiniz"],
+    ] },
+    { id: "tenir", root: "tenir / tien", tr: "tutmak", info: "Latince tenere. Fiilin kendisi havuzlarda yok, ama ondan türeyen kelimeler çok kullanılır.", words: [
+        ["verbs:soutenir", "sou(s) + *tenir*", "alttan tutmak → desteklemek"],
+        ["verbs:obtenir", "ob + *tenir*", "karşısında tutup ele geçirmek → elde etmek"],
+        ["nouns:lentretien", "entre + *tien*", "iki kişi arasında sürdürülen konuşma → görüşme"],
+        ["adverbs:maintenant", "main + *tenant*", "elde tutarken, hemen → şimdi"],
+    ] },
+    { id: "voir", root: "voir / vis", tr: "görmek", info: "Latince videre. Bilimsel ve teknik kelimelerde vis- / vid- biçimine dönüşür (vision, vidéo).", words: [
+        ["verbs:voir", "*voir*", "temel fiil: görmek"],
+        ["pronominal:se-voir", "se + *voir*", "birbirini görmek → görüşmek"],
+        ["verbs:prevoir", "pré + *voir*", "önceden görmek → öngörmek, planlamak"],
+        ["expressions:au-revoir", "au + re + *voir*", "yeniden görüşmek üzere → hoşça kal"],
+        ["nouns:la-television", "télé + *vision*", "uzaktan görme → televizyon"],
+    ] },
+    { id: "cevoir", root: "-cevoir / -cept", tr: "almak, kabul etmek", info: "Latince capere (tutmak, almak). Fransızcada fiil biçimi -cevoir, bilgece biçimi -cept- olur.", words: [
+        ["verbs:recevoir", "re + *cevoir*", "kendine gelen şeyi almak"],
+        ["pronominal:sapercevoir", "s' + a + per + *cevoir*", "bir şeyi zihnine almak → farkına varmak"],
+        ["verbs:accepter", "ac + *cept* + er", "kendine doğru almak → kabul etmek"],
+    ] },
+    { id: "porter", root: "port", tr: "taşımak", info: "Latince portare (taşımak). Kapı anlamındaki la porte başka bir kökten gelir (porta), bu aileye girmez.", words: [
+        ["verbs:porter", "*port* + er", "taşımak; üstünde taşımak → giymek"],
+        ["verbs:apporter", "ap + *port* + er", "buraya taşımak → getirmek"],
+        ["verbs:emporter", "em + *port* + er", "alıp oradan taşımak → götürmek"],
+        ["verbs:supporter", "sup + *port* + er", "altından taşımak → katlanmak"],
+        ["nouns:le-port", "*port*", "yüklerin taşındığı yer → liman"],
+        ["nouns:laeroport", "aéro + *port*", "hava limanı"],
+        ["nouns:le-passeport", "passe + *port*", "limandan geçiş belgesi → pasaport"],
+        ["nouns:le-transport", "trans + *port*", "öte yana taşıma → ulaşım"],
+        ["nouns:le-portable", "*port* + able", "taşınabilir (telefon)"],
+        ["nouns:le-portefeuille", "*porte* + feuille", "kâğıt (yaprak) taşıyan → cüzdan"],
+        ["nouns:le-reportage", "re + *port* + age", "geri taşınan haber → röportaj"],
+        ["adjectives:important", "im + *port* + ant", "içine ağırlık taşıyan → önemli"],
+    ] },
+    { id: "duire", root: "-duire / -duct", tr: "götürmek, yönetmek", info: "Latince ducere (götürmek). Fiil -duire, ondan gelen isimler -duct- ile yazılır: conduire → conducteur.", words: [
+        ["verbs:conduire", "con + *duire*", "birlikte götürmek → araba sürmek"],
+        ["nouns:le-conducteur", "con + *duct* + eur", "süren kişi → sürücü"],
+        ["nouns:le-permis-de-conduire", "permis de con + *duire*", "sürme izni → ehliyet"],
+        ["verbs:traduire", "tra + *duire*", "öte yana götürmek → çevirmek"],
+        ["nouns:la-traduction", "tra + *duct* + ion", "çevirme işi → çeviri"],
+        ["nouns:la-reduction", "ré + *duct* + ion", "geri götürme, azaltma → indirim"],
+    ] },
+    { id: "dire", root: "dire / dict", tr: "söylemek", info: "Latince dicere. İsimlerde dict- olarak görünür.", words: [
+        ["verbs:dire", "*dire*", "temel fiil: söylemek"],
+        ["expressions:cest-a-dire", "c'est-à-*dire*", "yani (söylemek gerekirse)"],
+        ["nouns:le-dictionnaire", "*dict* + ionnaire", "söylenişlerin kitabı → sözlük"],
+    ] },
+    { id: "ecrire", root: "écrire / -scri-", tr: "yazmak", info: "Latince scribere. Ön ek alınca s harfi geri gelir: in + scrire.", words: [
+        ["verbs:ecrire", "*écrire*", "temel fiil: yazmak"],
+        ["pronominal:sinscrire", "s' + in + *scrire*", "listenin içine yazılmak → kaydolmak"],
+        ["nouns:linscription", "in + *scrip* + tion", "kayda geçme → kayıt"],
+    ] },
+    { id: "lire", root: "lire / lect", tr: "okumak", info: "Latince legere. İsimde lect- biçimi kullanılır.", words: [
+        ["verbs:lire", "*lire*", "temel fiil: okumak"],
+        ["nouns:la-lecture", "*lect* + ure", "okuma eylemi"],
+    ] },
+    { id: "naitre", root: "naître / naiss", tr: "doğmak", info: "Latince nasci. Çoğul kişilerde ve isimlerde naiss- gövdesi görünür.", words: [
+        ["verbs:naitre", "*naître*", "temel fiil: doğmak"],
+        ["nouns:lacte-de-naissance", "acte de *naiss* + ance", "doğum belgesi"],
+    ] },
+    { id: "connaitre", root: "connaître / connaiss", tr: "tanımak", info: "co + gnoscere (bilmek). Çoğul ve türemiş kelimelerde connaiss- gövdesi görünür.", words: [
+        ["verbs:connaitre", "*connaître*", "temel fiil: tanımak"],
+        ["adjectives:reconnaissant", "re + *connaiss* + ant", "iyiliği yeniden tanıyan → minnettar"],
+    ] },
+    { id: "courir", root: "courir / cours", tr: "koşmak", info: "Latince currere. Ders anlamındaki cours da \"akış, gidiş\" anlamından gelir.", words: [
+        ["verbs:courir", "*courir*", "temel fiil: koşmak"],
+        ["nouns:la-course", "*cours* + e", "koşu, yarış"],
+        ["nouns:le-cours", "*cours*", "bir sürecin akışı → ders, kurs"],
+        ["nouns:les-secours", "se + *cours*", "yardıma koşanlar → kurtarma ekibi"],
+        ["expressions:au-secours", "au se + *cours*", "yardıma koşun → imdat"],
+    ] },
+    { id: "passer", root: "passer / pass", tr: "geçmek", info: "Latince passus (adım). Pek çok isim ve deyimin kaynağıdır.", words: [
+        ["verbs:passer", "*pass* + er", "temel fiil: geçmek"],
+        ["pronominal:se-passer", "se + *pass* + er", "olayın geçmesi → olmak"],
+        ["nouns:le-passe", "*passé*", "geçmiş olan → geçmiş"],
+        ["nouns:le-passager", "*pass* + ager", "yolculuk boyunca geçen → yolcu"],
+        ["familiar:le-passage", "*pass* + age", "geçilen yer → geçit, pasaj"],
+        ["nouns:le-passeport", "*passe* + port", "limandan geçiş belgesi"],
+    ] },
+    { id: "jour", root: "jour", tr: "gün", info: "Latince diurnum (günlük). Birçok selamlaşma ve zaman zarfının içinde saklıdır.", words: [
+        ["time:le-jour", "*jour*", "gün"],
+        ["time:la-journee", "*jour* + née", "günün tamamı, gün boyu"],
+        ["nouns:le-journal", "*jour* + nal", "her gün çıkan → gazete"],
+        ["nouns:le-journaliste", "*jour* + nal + iste", "gazete için yazan → gazeteci"],
+        ["adverbs:aujourdhui", "au + *jour* + d'hui", "bugünün gününde → bugün"],
+        ["adverbs:toujours", "tous + *jours*", "bütün günler → her zaman"],
+        ["expressions:bonjour", "bon + *jour*", "iyi gün → merhaba"],
+        ["nouns:le-sejour", "sé + *jour*", "bir yerde gün geçirme → konaklama"],
+    ] },
+    { id: "temps", root: "temps", tr: "zaman", info: "Latince tempus. Fransızcada hem zaman hem hava durumu anlamına gelir.", words: [
+        ["nouns:le-temps", "*temps*", "zaman, hava"],
+        ["adverbs:longtemps", "long + *temps*", "uzun zaman"],
+        ["time:le-printemps", "prin + *temps*", "yılın ilk zamanı → ilkbahar"],
+        ["expressions:de-temps-en-temps", "de *temps* en *temps*", "zamandan zamana → ara sıra"],
+    ] },
+    { id: "soir", root: "soir", tr: "akşam", info: "-ée eki bir sürenin tamamını anlatır: soir → soirée, jour → journée.", words: [
+        ["time:le-soir", "*soir*", "akşam (an)"],
+        ["nouns:la-soiree", "*soir* + ée", "akşamın tamamı; akşam partisi"],
+        ["expressions:bonsoir", "bon + *soir*", "iyi akşamlar"],
+    ] },
+    { id: "fin", root: "fin", tr: "son", info: "Latince finis. -ir eki isimden fiil yapar: fin → finir.", words: [
+        ["nouns:la-fin", "*fin*", "son"],
+        ["verbs:finir", "*fin* + ir", "sona getirmek → bitirmek"],
+        ["adverbs:enfin", "en + *fin*", "sonda → sonunda"],
+    ] },
+    { id: "heur", root: "heur", tr: "şans, talih", info: "Eski Fransızca heur (talih), Latince augurium'dan. Saat anlamındaki l'heure ile aynı yazılır ama başka bir köktür.", words: [
+        ["adjectives:heureux", "*heur* + eux", "talihi olan → mutlu"],
+        ["adverbs:heureusement", "*heur* + euse + ment", "şans eseri → neyse ki"],
+        ["adverbs:malheureusement", "mal + *heur* + euse + ment", "kötü talihle → ne yazık ki"],
+    ] },
+    { id: "mal", root: "mal", tr: "kötü", info: "Latince malus. Ön ek olarak başına geldiği kelimeye olumsuz anlam katar.", words: [
+        ["adverbs:mal", "*mal*", "kötü"],
+        ["adjectives:malade", "*mal* + ade", "kötü durumda → hasta"],
+        ["adverbs:malheureusement", "*mal* + heur + euse + ment", "kötü talihle → ne yazık ki"],
+        ["prepositions:malgre", "*mal* + gré", "isteğe karşı → -e rağmen"],
+    ] },
+    { id: "jeun", root: "jeûn", tr: "oruç, aç kalmak", info: "Eski jeûner (oruç tutmak) fiilinden. dé- \"bozmak, kaldırmak\" anlamı verir: orucu bozmak → yemek yemek.", words: [
+        ["verbs:dejeuner", "dé + *jeun* + er", "orucu bozmak → öğle yemeği yemek"],
+        ["nouns:le-dejeuner", "dé + *jeun* + er", "öğle yemeği"],
+        ["nouns:le-petit-dejeuner", "petit dé + *jeun* + er", "küçük yemek → kahvaltı"],
+    ] },
+    { id: "jouer", root: "jou / jeu", tr: "oyun", info: "Latince jocus (şaka, oyun). Vurgusuz hecede jou-, vurgulu hecede jeu olur.", words: [
+        ["nouns:le-jeu", "*jeu*", "oyun"],
+        ["verbs:jouer", "*jou* + er", "oynamak; çalgı çalmak"],
+        ["nouns:le-jouet", "*jou* + et", "küçük oyun aracı → oyuncak"],
+        ["nouns:le-joueur", "*jou* + eur", "oynayan kişi → oyuncu"],
+    ] },
+    { id: "menage", root: "ménage", tr: "ev, ev işi", info: "ménage hem ev halkı hem ev işi demektir. dé- \"ayırmak\" anlamı verir: evden ayrılmak → taşınmak.", words: [
+        ["verbal:faire-le-menage", "faire le *ménage*", "ev işini yapmak → temizlik"],
+        ["verbs:demenager", "dé + *ménag* + er", "evini kaldırmak → taşınmak"],
+        ["nouns:le-demenagement", "dé + *ménag* + ement", "taşınma"],
+    ] },
+    { id: "aimer", root: "aimer / amour", tr: "sevmek", info: "Latince amare. Fiil ai-, isim ve sıfat am- ile başlar.", words: [
+        ["verbs:aimer", "*aim* + er", "sevmek"],
+        ["pronominal:saimer", "s' + *aim* + er", "birbirini sevmek"],
+        ["nouns:lamour", "*amour*", "aşk, sevgi"],
+        ["adjectives:amoureux", "*amour* + eux", "aşkla dolu → âşık"],
+    ] },
+    { id: "habiter", root: "habit", tr: "oturmak, alışmak", info: "Latince habitare (bir yerde kalmak). Sürekli bir yerde kalmak alışkanlığa da dönüşür.", words: [
+        ["verbs:habiter", "*habit* + er", "oturmak, ikamet etmek"],
+        ["nouns:lhabitant", "*habit* + ant", "oturan kişi → sakin"],
+        ["nouns:lhabitude", "*habit* + ude", "sürekli yapılan → alışkanlık"],
+        ["pronominal:shabituer", "s' + *habitu* + er", "alışmak"],
+    ] },
+    { id: "sentir", root: "sentir / senti", tr: "hissetmek", info: "Latince sentire. -ment eki fiilden isim yapar.", words: [
+        ["verbs:sentir", "*sentir*", "hissetmek, koklamak"],
+        ["pronominal:se-sentir", "se + *sentir*", "kendini hissetmek"],
+        ["nouns:le-sentiment", "*senti* + ment", "hissedilen → duygu"],
+    ] },
+    { id: "nation", root: "nation", tr: "ulus", info: "Latince natio (doğulan topluluk), naître ile akrabadır.", words: [
+        ["adjectives:national", "*nation* + al", "ulusa ait → ulusal"],
+        ["adjectives:international", "inter + *nation* + al", "uluslar arası"],
+        ["nouns:la-nationalite", "*nation* + al + ité", "ulusa ait olma → uyruk"],
+    ] },
+    { id: "cuisine", root: "cuisin", tr: "mutfak, pişirmek", info: "Latince coquere (pişirmek). İsim, fiil ve meslek aynı gövdeyi paylaşır.", words: [
+        ["nouns:la-cuisine", "*cuisin* + e", "mutfak, yemek"],
+        ["verbs:cuisiner", "*cuisin* + er", "yemek pişirmek"],
+        ["nouns:le-cuisinier", "*cuisin* + ier", "yemek pişiren → aşçı"],
+    ] },
+    { id: "blesser", root: "bless", tr: "yaralamak", info: "Fiil, dönüşlü fiil, sıfat (geçmiş ortaç) ve isim aynı kökten türer.", words: [
+        ["verbs:blesser", "*bless* + er", "yaralamak"],
+        ["pronominal:se-blesser", "se + *bless* + er", "kendini yaralamak → yaralanmak"],
+        ["adjectives:blesse", "*bless* + é", "yaralanmış → yaralı"],
+        ["nouns:la-blessure", "*bless* + ure", "yaralanma sonucu → yara"],
+    ] },
+    { id: "inviter", root: "invit", tr: "davet etmek", info: "-é geçmiş ortaçtan kişi ismi, -ation fiilden eylem ismi yapar.", words: [
+        ["verbs:inviter", "*invit* + er", "davet etmek"],
+        ["nouns:linvite", "*invit* + é", "davet edilen → davetli"],
+        ["nouns:linvitation", "*invit* + ation", "davet"],
+    ] },
+    { id: "coiffer", root: "coiff", tr: "saç yapmak", info: "Fiilden hem meslek (-eur) hem sonuç ismi (-ure) türer.", words: [
+        ["pronominal:se-coiffer", "se + *coiff* + er", "saçını taramak"],
+        ["nouns:le-coiffeur", "*coiff* + eur", "saç yapan → kuaför"],
+        ["nouns:la-coiffure", "*coiff* + ure", "yapılan saç → saç modeli"],
+    ] },
+    { id: "inquiet", root: "inquiet", tr: "endişe", info: "in- (olumsuz) + quiet (sakin): sakin olmayan.", words: [
+        ["adjectives:inquiet", "in + *quiet*", "sakin olmayan → endişeli"],
+        ["pronominal:sinquieter", "s' + in + *quiét* + er", "endişelenmek"],
+        ["adjectives:inquietant", "in + *quiét* + ant", "endişe veren"],
+    ] },
+    { id: "demander", root: "demand", tr: "istemek, sormak", info: "Fiilin gövdesi doğrudan isim olur: demander → la demande.", words: [
+        ["verbs:demander", "*demand* + er", "sormak, istemek"],
+        ["nouns:la-demande", "*demand* + e", "istek, başvuru"],
+        ["pronominal:se-demander", "se + *demand* + er", "kendine sormak → merak etmek"],
+    ] },
+];
+
+/* Affixes: the piece that changes the meaning or the word class. */
+SEED.roots.push(
+    { id: "re", cat: "affix", root: "re- / ré-", tr: "yeniden, geri", info: "Fiilin başına gelir; eylemin tekrarını ya da geri dönüşünü anlatır.", words: [
+        ["verbs:revenir", "*re* + venir", "geri gelmek"],
+        ["verbs:rentrer", "*r* + entrer", "yeniden girmek → eve dönmek"],
+        ["france:la-rentree", "*r* + entrée", "okullara yeniden giriş"],
+        ["verbs:renouveler", "*re* + nouvel + er", "yeniden yeni yapmak → yenilemek"],
+        ["verbs:recycler", "*re* + cycl + er", "yeniden döngüye sokmak"],
+        ["verbs:rembourser", "*r* + em + bourse + r", "parayı keseye geri koymak"],
+        ["expressions:au-revoir", "au *re* + voir", "yeniden görüşmek üzere"],
+    ] },
+    { id: "tele", cat: "affix", root: "télé-", tr: "uzak", info: "Yunanca tēle (uzakta). Uzaktan yapılan şeyleri anlatır.", words: [
+        ["nouns:la-television", "*télé* + vision", "uzaktan görme"],
+        ["nouns:le-telephone", "*télé* + phone", "uzaktan ses"],
+        ["verbs:telecharger", "*télé* + charger", "uzaktan yüklemek → indirmek"],
+        ["nouns:la-telecommande", "*télé* + commande", "uzaktan komut → kumanda"],
+    ] },
+    { id: "ment", cat: "affix", root: "-ment", tr: "-ca / -ce (zarf)", info: "Sıfatın dişil biçimine eklenir ve zarf yapar: lente → lentement. -ant / -ent ile biten sıfatlarda -amment / -emment olur.", words: [
+        ["adverbs:lentement", "lente + *ment*", "yavaşça"],
+        ["adverbs:vraiment", "vrai + *ment*", "gerçekten"],
+        ["adverbs:heureusement", "heureuse + *ment*", "neyse ki"],
+        ["adverbs:actuellement", "actuelle + *ment*", "şu anda"],
+        ["spoken:franchement", "franche + *ment*", "açıkçası"],
+        ["spoken:carrement", "carrée + *ment*", "dosdoğru → resmen"],
+    ] },
+    { id: "eur", cat: "affix", root: "-eur / -euse", tr: "yapan kişi", info: "Fiil gövdesine eklenir ve o işi yapan kişiyi anlatır. Dişili çoğunlukla -euse, -teur ile bitenlerde -trice olur.", words: [
+        ["nouns:le-chanteur", "chant + *eur*", "şarkı söyleyen"],
+        ["nouns:le-vendeur", "vend + *eur*", "satan → satıcı"],
+        ["nouns:le-joueur", "jou + *eur*", "oynayan → oyuncu"],
+        ["nouns:le-coiffeur", "coiff + *eur*", "saç yapan → kuaför"],
+        ["nouns:le-conducteur", "conduct + *eur*", "süren → sürücü"],
+        ["nouns:le-directeur", "direct + *eur*", "yöneten → müdür"],
+    ] },
+    { id: "tion", cat: "affix", root: "-tion", tr: "eylem ismi", info: "Fiilden eylemin ya da sonucunun ismini yapar. -tion ile biten isimler hep dişildir.", words: [
+        ["nouns:la-reservation", "réserv + a + *tion*", "rezerve etme"],
+        ["nouns:linvitation", "invit + a + *tion*", "davet etme"],
+        ["nouns:la-traduction", "traduc + *tion*", "çevirme"],
+        ["nouns:lexposition", "expos + i + *tion*", "sergileme → sergi"],
+        ["nouns:la-pollution", "pollu + *tion*", "kirletme → kirlilik"],
+        ["nouns:la-decoration", "décor + a + *tion*", "süsleme"],
+        ["nouns:linscription", "inscrip + *tion*", "kaydolma → kayıt"],
+    ] },
+    { id: "eux", cat: "affix", root: "-eux / -euse", tr: "-li, ... dolu (sıfat)", info: "İsme eklenir ve \"o şeyle dolu\" anlamında sıfat yapar. Dişili -euse olur.", words: [
+        ["adjectives:dangereux", "danger + *eux*", "tehlikeli"],
+        ["adjectives:nuageux", "nuage + *eux*", "bulutlu"],
+        ["adjectives:amoureux", "amour + *eux*", "âşık"],
+        ["adjectives:courageux", "courage + *eux*", "cesur"],
+        ["adjectives:pluvieux", "pluie + *eux*", "yağmurlu"],
+        ["adjectives:ennuyeux", "ennui + *eux*", "sıkıcı"],
+    ] },
+    { id: "age", cat: "affix", root: "-age", tr: "eylem, bütün", info: "Fiil ya da isimden eylemin adını veya bir bütünü yapar. -age ile biten isimler çoğunlukla erildir.", words: [
+        ["nouns:le-jardinage", "jardin + *age*", "bahçe işi"],
+        ["nouns:le-recyclage", "recycl + *age*", "geri dönüştürme"],
+        ["nouns:le-paysage", "pays + *age*", "ülkenin görünüşü → manzara"],
+        ["familiar:le-maquillage", "maquill + *age*", "makyaj yapma"],
+        ["nouns:le-reportage", "report + *age*", "haber yapma"],
+        ["familiar:le-passage", "pass + *age*", "geçme → geçit"],
+    ] },
+    { id: "ure", cat: "affix", root: "-ure", tr: "sonuç ismi", info: "Fiilden eylemin sonucunu ya da ürününü anlatan dişil isimler yapar.", words: [
+        ["nouns:la-blessure", "bless + *ure*", "yara"],
+        ["nouns:la-coiffure", "coiff + *ure*", "saç modeli"],
+        ["nouns:la-peinture", "peint + *ure*", "resim, boya"],
+        ["nouns:la-nourriture", "nourri + t + *ure*", "beslenilen şey → yiyecek"],
+        ["nouns:la-lecture", "lect + *ure*", "okuma"],
+        ["nouns:la-couverture", "couvert + *ure*", "örten şey → battaniye"],
+    ] },
+    { id: "iste", cat: "affix", root: "-iste", tr: "uzman, meslek", info: "Bir alanla uğraşan kişiyi anlatır; eril ve dişil aynıdır: le / la dentiste.", words: [
+        ["nouns:le-journaliste", "journal + *iste*", "gazeteci"],
+        ["nouns:lartiste", "art + *iste*", "sanatçı"],
+        ["nouns:le-dentiste", "dent + *iste*", "diş hekimi"],
+    ] },
+    { id: "te", cat: "affix", root: "-té / -ité", tr: "-lik (soyut isim)", info: "Sıfattan soyut isim yapar; Türkçedeki -lik gibidir. Hep dişildir.", words: [
+        ["nouns:la-pauvrete", "pauvre + *té*", "yoksulluk"],
+        ["nouns:la-liberte", "liber + *té*", "özgürlük"],
+        ["nouns:la-nationalite", "national + *ité*", "uyruk"],
+        ["nouns:la-publicite", "public + *ité*", "kamuya duyurma → reklam"],
+    ] },
+    { id: "ance", cat: "affix", root: "-ance / -ence", tr: "durum ismi", info: "Fiil, isim ya da sıfattan bir durumu anlatan dişil isim yapar.", words: [
+        ["nouns:lenfance", "enf + *ance*", "çocukluk"],
+        ["nouns:la-difference", "différ + *ence*", "fark"],
+        ["nouns:la-confiance", "confi + *ance*", "güven"],
+        ["nouns:lurgence", "urg + *ence*", "acil durum"],
+    ] },
+    { id: "esse", cat: "affix", root: "-esse", tr: "-lik (sıfattan isim)", info: "Sıfattan duygu ya da nitelik bildiren dişil isim yapar.", words: [
+        ["nouns:la-tristesse", "trist + *esse*", "üzüntü"],
+        ["nouns:lauberge-de-jeunesse", "auberge de jeun + *esse*", "gençlik hosteli"],
+    ] }
+);

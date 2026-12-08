@@ -4,7 +4,7 @@
  * Bump CACHE_NAME after changing files so users receive the new version.
  */
 const CACHE_PREFIX = "madame-francaise-";
-const CACHE_NAME = CACHE_PREFIX + "v17";
+const CACHE_NAME = CACHE_PREFIX + "v18";
 const APP_SHELL = [
     "./",
     "./index.html",
@@ -16,6 +16,7 @@ const APP_SHELL = [
     "./js/content/themes.js",
     "./js/content/words-themed.js",
     "./js/content/grammar.js",
+    "./js/content/roots.js",
     "./js/content/academy.js",
     "./js/content/sentences.js",
     "./js/content/paragraphs.js",
